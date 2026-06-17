@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SHop — Web Design System</title>
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="components.css" />
+<link rel="stylesheet" href="components-2.css" />
+</head>
+<body>
+
+<!-- ===== Icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 5.1A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-3.1 3.9M6.1 6.1A16 16 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4-.8"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m1 0v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 1.43c0 1.14-.49 2.27-1.18 3.08-.74.9-1.99 1.57-2.98 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.2-2.98.8-.94 2.14-1.64 3.25-1.68.03.13.05.28.05.43Zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.51 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.67.95 3.6.95.86 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45Z"/></symbol>
+  <symbol id="i-tw" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2H21l-6.6 7.6L22 22h-6.3l-4.9-6.4L5 22H2.2l7-8.1L2 2h6.5l4.4 5.9L18.2 2Zm-2.2 18h1.7L8 3.8H6.2L16 20Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.9 6.1 21l1.2-6.5L2.5 9.9l6.6-.9L12 2.5Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-xc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar">
+    <div class="side-brand">
+      <span class="wordmark" style="font-size:24px"><span class="s1">SHop</span><span class="dot"></span></span>
+    </div>
+    <div class="side-tag">Web Design System</div>
+    <nav class="side-nav">
+      <div class="side-group-label">Foundations</div>
+      <a class="side-link" data-target="brand"><span class="dot-ind"></span>Brand &amp; Logo</a>
+      <a class="side-link" data-target="colors"><span class="dot-ind"></span>Colors &amp; Tokens</a>
+      <a class="side-link" data-target="type"><span class="dot-ind"></span>Typography</a>
+      <div class="side-group-label">Components</div>
+      <a class="side-link" data-target="buttons"><span class="dot-ind"></span>Buttons</a>
+      <a class="side-link" data-target="inputs"><span class="dot-ind"></span>Inputs &amp; Search</a>
+      <a class="side-link" data-target="controls"><span class="dot-ind"></span>Toggles &amp; Tabs</a>
+      <a class="side-link" data-target="products"><span class="dot-ind"></span>Product Cards</a>
+      <a class="side-link" data-target="categories"><span class="dot-ind"></span>Category Cards</a>
+      <a class="side-link" data-target="cart"><span class="dot-ind"></span>Cart &amp; Orders</a>
+      <a class="side-link" data-target="nav"><span class="dot-ind"></span>Navigation</a>
+      <div class="side-group-label">More Components</div>
+      <a class="side-link" data-target="payment"><span class="dot-ind"></span>Payment</a>
+      <a class="side-link" data-target="badges"><span class="dot-ind"></span>Badges &amp; Avatars</a>
+      <a class="side-link" data-target="feedback"><span class="dot-ind"></span>Feedback</a>
+      <a class="side-link" data-target="overlays"><span class="dot-ind"></span>Overlays</a>
+      <a class="side-link" data-target="patterns"><span class="dot-ind"></span>Patterns</a>
+    </nav>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="wordmark" style="font-size:16px"><span class="s1">SHop</span><span class="dot"></span></span>
+        <span class="crumb-sep">/</span><span>Design System</span><span class="crumb-sep">/</span><span style="color:var(--text)">v1.0</span>
+      </div>
+      <div class="topbar-right">
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button data-theme="light" aria-pressed="false"><svg><use href="#i-sun"/></svg>Light</button>
+          <button data-theme="dark" aria-pressed="true"><svg><use href="#i-moon"/></svg>Dark</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- ===== Hero ===== -->
+      <section class="hero">
+        <span class="hero-eyebrow">Design System · v1.0</span>
+        <h1>SHop<span class="accent">.</span> for the&nbsp;web</h1>
+        <p class="hero-sub">The SHop e-commerce system, adapted from mobile to the web. Themeable tokens, a full type scale, and live, interactive components — documented with hex, px, and every state.</p>
+        <div class="hero-meta">
+          <span class="meta-chip"><b>Sora</b> + <b>Inter</b></span>
+          <span class="meta-chip">Primary <b>#D7FC70</b></span>
+          <span class="meta-chip"><b>30+</b> components</span>
+          <span class="meta-chip"><b>Dark</b> + <b>Light</b></span>
+          <span class="meta-chip">4-pt spacing</span>
+        </div>
+      </section>
+
+      <!-- ===== Brand ===== -->
+      <section class="section" id="brand">
+        <div class="section-head">
+          <div class="section-kicker">Foundations</div>
+          <h2>Brand &amp; Logo</h2>
+          <p>The wordmark is set in Sora ExtraBold with a tight −4% tracking. The trailing dot is the primary lime mark — it never changes color. Maintain clear space equal to the cap-height of the “S” on all sides.</p>
+        </div>
+        <div class="stage pad-lg grid-bg">
+          <div class="stage-row" style="gap:56px; justify-content:center">
+            <span class="wordmark" style="font-size:72px"><span class="s1">SHop</span><span class="dot"></span></span>
+          </div>
+        </div>
+        <div class="subhead"><h3>Lockups</h3><span class="hint">on-dark · on-light · on-primary</span></div>
+        <div class="stage-row">
+          <div style="flex:1; min-width:200px; background:#0A0A0A; border-radius:var(--r-md); padding:36px; display:grid; place-items:center; border:1px solid var(--border)">
+            <span class="wordmark" style="font-size:40px; color:#FAFAFA"><span class="s1">SHop</span><span class="dot"></span></span>
+          </div>
+          <div style="flex:1; min-width:200px; background:#F4F4F1; border-radius:var(--r-md); padding:36px; display:grid; place-items:center; border:1px solid var(--border)">
+            <span class="wordmark" style="font-size:40px; color:#0E0E0F"><span class="s1">SHop</span><span class="dot"></span></span>
+          </div>
+          <div style="flex:1; min-width:200px; background:var(--primary); border-radius:var(--r-md); padding:36px; display:grid; place-items:center">
+            <span class="wordmark" style="font-size:40px; color:#0A0A0A"><span class="s1">SHop</span><span class="dot" style="background:#0A0A0A"></span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Colors ===== -->
+      <section class="section" id="colors">
+        <div class="section-head">
+          <div class="section-kicker">Foundations</div>
+          <h2>Colors &amp; Tokens</h2>
+          <p>One primary lime carries the brand across both themes; neutrals invert per theme. Alert and accent hues stay constant. Click any swatch to copy its hex.</p>
+        </div>
+
+        <div class="subhead"><h3>Primary</h3><span class="hint">--primary</span></div>
+        <div class="ramp">
+          <div data-copy="#A9CE3F" style="background:#A9CE3F"><span style="color:#0A0A0A">700</span></div>
+          <div data-copy="#C2EA52" style="background:#C2EA52"><span style="color:#0A0A0A">600</span></div>
+          <div data-copy="#D7FC70" style="background:#D7FC70"><span style="color:#0A0A0A">500</span></div>
+          <div data-copy="#ECFCBE" style="background:#ECFCBE"><span style="color:#0A0A0A">200</span></div>
+          <div data-copy="#F5FEE0" style="background:#F5FEE0"><span style="color:#0A0A0A">100</span></div>
+        </div>
+
+        <div class="subhead"><h3>Alerts</h3><span class="hint">semantic</span></div>
+        <div class="swatch-grid">
+          <div class="swatch" data-hex="#29AE29"><div class="swatch-fill" style="background:#29AE29"><span class="copy">Click to copy</span></div><div class="swatch-meta"><span class="name">Success</span><span class="hex">#29AE29</span><span class="tok">--success</span></div></div>
+          <div class="swatch" data-hex="#FFC62A"><div class="swatch-fill" style="background:#FFC62A"><span class="copy">Click to copy</span></div><div class="swatch-meta"><span class="name">Warning</span><span class="hex">#FFC62A</span><span class="tok">--warning</span></div></div>
+          <div class="swatch" data-hex="#EF4444"><div class="swatch-fill" style="background:#EF4444"><span class="copy">Click to copy</span></div><div class="swatch-meta"><span class="name">Error</span><span class="hex">#EF4444</span><span class="tok">--error</span></div></div>
+        </div>
+
+        <div class="subhead"><h3>Accents</h3><span class="hint">--orange · --lavender · --sussie · --blue-jeans</span></div>
+        <div class="swatch-grid">
+          <div class="swatch" data-hex="#ED7615"><div class="swatch-fill" style="background:#ED7615"><span class="copy">Click to copy</span></div><div class="swatch-meta"><span class="name">Orange</span><span class="hex">#ED7615</span><span class="tok">--orange</span></div></div>
+          <div class="swatch" data-hex="#6E3CF5"><div class="swatch-fill" style="background:#6E3CF5"><span class="copy">Click to copy</span></div><div class="swatch-meta"><span class="name">Lavender</span><span class="hex">#6E3CF5</span><span class="tok">--lavender</span></div></div>
+          <div class="swatch" data-hex="#38E1F1"><div class="swatch-fill" style="background:#38E1F1"><span class="copy">Click to copy</span></div><div class="swatch-meta"><span class="name">Sussie</span><span class="hex">#38E1F1</span><span class="tok">--sussie</span></div></div>
+          <div class="swatch" data-hex="#0082FF"><div class="swatch-fill" style="background:#0082FF"><span class="copy">Click to copy</span></div><div class="swatch-meta"><span class="name">Blue Jeans</span><span class="hex">#0082FF</span><span class="tok">--blue-jeans</span></div></div>
+        </div>
+
+        <div class="subhead"><h3>Neutrals &amp; surfaces</h3><span class="hint">theme-dependent</span></div>
+        <table class="spec">
+          <thead><tr><th>Token</th><th>Role</th><th>Dark</th><th>Light</th></tr></thead>
+          <tbody>
+            <tr><td><span class="token-pill">--bg</span></td><td>App background</td><td>#0A0A0A</td><td>#F4F4F1</td></tr>
+            <tr><td><span class="token-pill">--surface-1</span></td><td>Cards / panels</td><td>#161617</td><td>#FFFFFF</td></tr>
+            <tr><td><span class="token-pill">--surface-2</span></td><td>Raised / fields</td><td>#1F1F21</td><td>#F7F7F4</td></tr>
+            <tr><td><span class="token-pill">--border</span></td><td>Hairlines</td><td>rgba(255,255,255,.10)</td><td>rgba(10,10,10,.10)</td></tr>
+            <tr><td><span class="token-pill">--text</span></td><td>Primary text</td><td>#FAFAFA</td><td>#0E0E0F</td></tr>
+            <tr><td><span class="token-pill">--text-muted</span></td><td>Secondary text</td><td>#9A9A9E</td><td>#5C5C60</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===== Typography ===== -->
+      <section class="section" id="type">
+        <div class="section-head">
+          <div class="section-kicker">Foundations</div>
+          <h2>Typography</h2>
+          <p>Headings in <b>Sora</b> (Bold/700), body in <b>Inter</b>. The scale matches the source: H1 48 → H6 18, with a five-step body ramp from 18 down to 10 in four weights.</p>
+        </div>
+
+        <div class="subhead"><h3>Headings — Sora</h3><span class="hint">font-head · 700</span></div>
+        <div class="stage">
+          <div class="type-row"><div class="tg-h1">Heading 1</div><div class="type-spec"><b>48px</b> · Bold · -2% · lh 1.1</div></div>
+          <div class="type-row"><div class="tg-h2">Heading 2</div><div class="type-spec"><b>40px</b> · Bold · -2%</div></div>
+          <div class="type-row"><div class="tg-h3">Heading 3</div><div class="type-spec"><b>32px</b> · Bold · -2%</div></div>
+          <div class="type-row"><div class="tg-h4">Heading 4</div><div class="type-spec"><b>24px</b> · Bold</div></div>
+          <div class="type-row"><div class="tg-h5">Heading 5</div><div class="type-spec"><b>20px</b> · Bold</div></div>
+          <div class="type-row"><div class="tg-h6">Heading 6</div><div class="type-spec"><b>18px</b> · Bold</div></div>
+        </div>
+
+        <div class="subhead"><h3>Body — Inter</h3><span class="hint">font-body · 400 / 500 / 600 / 700</span></div>
+        <div class="stage">
+          <div class="body-grid">
+            <div class="body-cell"><div class="lbl">Body XLarge · 18px</div><div class="sample bx">The quick brown fox jumps over the lazy dog</div><div class="weights"><span class="weight-chip">Bold 700</span><span class="weight-chip">Semibold 600</span><span class="weight-chip">Medium 500</span><span class="weight-chip">Regular 400</span></div></div>
+            <div class="body-cell"><div class="lbl">Body Large · 16px</div><div class="sample bl">The quick brown fox jumps over the lazy dog</div><div class="weights"><span class="weight-chip">700</span><span class="weight-chip">600</span><span class="weight-chip">500</span><span class="weight-chip">400</span></div></div>
+            <div class="body-cell"><div class="lbl">Body Medium · 14px</div><div class="sample bm">The quick brown fox jumps over the lazy dog</div><div class="weights"><span class="weight-chip">700</span><span class="weight-chip">600</span><span class="weight-chip">500</span><span class="weight-chip">400</span></div></div>
+            <div class="body-cell"><div class="lbl">Body Small · 12px</div><div class="sample bs">The quick brown fox jumps over the lazy dog</div><div class="weights"><span class="weight-chip">700</span><span class="weight-chip">600</span><span class="weight-chip">500</span><span class="weight-chip">400</span></div></div>
+            <div class="body-cell"><div class="lbl">Body XSmall · 10px</div><div class="sample bxs">The quick brown fox jumps over the lazy dog</div><div class="weights"><span class="weight-chip">700</span><span class="weight-chip">600</span><span class="weight-chip">500</span><span class="weight-chip">400</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Buttons ===== -->
+      <section class="section" id="buttons">
+        <div class="section-head">
+          <div class="section-kicker">Components</div>
+          <h2>Buttons</h2>
+          <p>Pill buttons at 48px default height. Primary uses lime on near-black; hover lifts with a tinted shadow. Includes secondary, ghost, danger, social, sizes, and the signature Add-to-cart pill. All states keyboard-focusable.</p>
+        </div>
+        <div class="subhead"><h3>Variants</h3><span class="hint">hover · :focus-visible · :disabled</span></div>
+        <div class="stage stage-row">
+          <button class="btn btn-primary">Button</button>
+          <button class="btn btn-secondary">Button</button>
+          <button class="btn btn-ghost">Button</button>
+          <button class="btn btn-danger">Delete</button>
+          <button class="btn btn-primary" disabled>Disabled</button>
+        </div>
+        <div class="subhead"><h3>Sizes &amp; icons</h3><span class="hint">38 / 48 / 56px</span></div>
+        <div class="stage stage-row">
+          <button class="btn btn-primary btn-sm">Small</button>
+          <button class="btn btn-primary">Medium</button>
+          <button class="btn btn-primary btn-lg">Large</button>
+          <button class="btn btn-secondary btn-icon" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+          <button class="btn btn-primary"><svg><use href="#i-cart"/></svg> Checkout</button>
+        </div>
+        <div class="subhead"><h3>Social &amp; Add to cart</h3><span class="hint">OAuth · CTA</span></div>
+        <div class="stage stage-row">
+          <button class="btn btn-social" aria-label="Continue with Google"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M21.6 12.2c0-.6-.05-1.2-.15-1.8H12v3.4h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.1Z"/><path fill="#34A853" d="M12 22c2.7 0 5-1 6.6-2.7l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 13.7a6 6 0 0 1 0-3.8V7.3H3.1a10 10 0 0 0 0 9l3.3-2.6Z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.3l3.3 2.6C7.2 7.6 9.4 5.9 12 5.9Z"/></svg></button>
+          <button class="btn btn-social" aria-label="Continue with Apple"><svg><use href="#i-apple"/></svg></button>
+          <button class="btn btn-secondary"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M21.6 12.2c0-.6-.05-1.2-.15-1.8H12v3.4h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.1Z"/><path fill="#34A853" d="M12 22c2.7 0 5-1 6.6-2.7l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 13.7a6 6 0 0 1 0-3.8V7.3H3.1a10 10 0 0 0 0 9l3.3-2.6Z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.3l3.3 2.6C7.2 7.6 9.4 5.9 12 5.9Z"/></svg> Continue with Google</button>
+          <button class="add-cart"><span class="plus"><svg><use href="#i-plus"/></svg></span> Add to cart</button>
+        </div>
+      </section>
+
+      <!-- ===== Inputs ===== -->
+      <section class="section" id="inputs">
+        <div class="section-head">
+          <div class="section-kicker">Components</div>
+          <h2>Inputs &amp; Search</h2>
+          <p>Fields are 50px tall with a 1.5px hairline that turns lime on focus with a soft ring. Five documented states — default, filled, focus, error, success — plus the pill search bar with cancel and a removable filter chip.</p>
+        </div>
+        <div class="subhead"><h3>Text fields</h3><span class="hint">:focus · is-filled · is-error · is-success</span></div>
+        <div class="stage">
+          <div class="stage-row" style="align-items:flex-start; gap:32px">
+            <div class="field"><label>Default</label><div class="input-wrap"><span class="lead"><svg><use href="#i-user"/></svg></span><input placeholder="Placeholder" /><span class="trail" data-eye><svg><use href="#i-eye"/></svg></span></div></div>
+            <div class="field"><label>Filled</label><div class="input-wrap is-filled"><span class="lead"><svg><use href="#i-user"/></svg></span><input value="john.appleseed" /><span class="trail" data-eye><svg><use href="#i-eye"/></svg></span></div></div>
+            <div class="field"><label>Error</label><div class="input-wrap is-error"><span class="lead"><svg><use href="#i-user"/></svg></span><input value="invalid@" /><span class="trail" data-eye><svg><use href="#i-eye"/></svg></span></div><span class="help err">Enter a valid email address.</span></div>
+            <div class="field"><label>Success</label><div class="input-wrap is-success"><span class="lead"><svg><use href="#i-user"/></svg></span><input value="jane.doe@shop.com" /><span class="trail" style="color:var(--success)"><svg><use href="#i-check"/></svg></span></div><span class="help ok">Looks good.</span></div>
+          </div>
+        </div>
+        <div class="subhead"><h3>Search</h3><span class="hint">resting · typing · filter chip</span></div>
+        <div class="stage search-row">
+          <div class="search"><svg><use href="#i-search"/></svg><input placeholder="Search product or category…" /></div>
+          <div class="search"><svg><use href="#i-search"/></svg><input value="iphone 12 pro max" /><button class="cancel">Cancel</button></div>
+          <div class="stage-row">
+            <span class="chip active" data-toggle><svg><use href="#i-search"/></svg> Electronics <button class="rm" aria-label="Remove"><svg><use href="#i-x"/></svg></button></span>
+            <span class="chip" data-toggle>Under $500 <button class="rm" aria-label="Remove"><svg><use href="#i-x"/></svg></button></span>
+            <span class="chip" data-toggle>In stock <button class="rm" aria-label="Remove"><svg><use href="#i-x"/></svg></button></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Controls ===== -->
+      <section class="section" id="controls">
+        <div class="section-head">
+          <div class="section-kicker">Components</div>
+          <h2>Toggles, Checks &amp; Tabs</h2>
+          <p>Selection controls use the primary lime for the on-state; the success green appears on confirm-style checks. Segmented tabs replace mobile’s pill switch. All are real, clickable elements.</p>
+        </div>
+        <div class="stage">
+          <div class="ctrl-grid">
+            <div class="ctrl-col">
+              <span class="clabel">// checkbox</span>
+              <label class="check"><input type="checkbox" /><span class="box"><svg><use href="#i-check"/></svg></span> Unchecked</label>
+              <label class="check"><input type="checkbox" checked /><span class="box"><svg><use href="#i-check"/></svg></span> Checked (success)</label>
+              <label class="check square"><input type="checkbox" checked /><span class="box"><svg><use href="#i-check"/></svg></span> Square / primary</label>
+            </div>
+            <div class="ctrl-col">
+              <span class="clabel">// toggle</span>
+              <label class="toggle"><input type="checkbox" /><span class="track"></span><span class="tlabel">Off</span></label>
+              <label class="toggle"><input type="checkbox" checked /><span class="track"></span><span class="tlabel">On</span></label>
+            </div>
+            <div class="ctrl-col">
+              <span class="clabel">// segmented tabs</span>
+              <div class="segmented" role="tablist"><button role="tab" aria-selected="true">Current</button><button role="tab" aria-selected="false">History</button></div>
+              <div class="segmented" role="tablist"><button role="tab" aria-selected="false">All</button><button role="tab" aria-selected="true">Active</button><button role="tab" aria-selected="false">Done</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Products ===== -->
+      <section class="section" id="products">
+        <div class="section-head">
+          <div class="section-kicker">Components</div>
+          <h2>Product Cards</h2>
+          <p>Web cards sit in a responsive auto-fill grid and lift on hover. A favourite heart, optional discount badge, title, price and strikethrough were carried over from mobile. Drop product imagery into the slots.</p>
+        </div>
+        <div class="stage">
+          <div class="product-grid">
+            <article class="product">
+              <div class="media"><button class="fav" aria-label="Favourite"><svg><use href="#i-heart"/></svg></button><div class="imgph"><span>product shot</span></div></div>
+              <div class="info"><div class="title">LG Smart LED Tv 32 Inch 43LM6300PVB</div><div class="price-row"><span class="price">$1,500</span></div></div>
+            </article>
+            <article class="product">
+              <div class="media"><span class="badge-disc">-10%</span><button class="fav on" aria-label="Favourite"><svg><use href="#i-heart"/></svg></button><div class="imgph"><span>product shot</span></div></div>
+              <div class="info"><div class="title">Apple 2021 16-inch MacBook Pro M1</div><div class="price-row"><span class="price">$2,639</span><span class="was">$2,920</span></div></div>
+            </article>
+            <article class="product">
+              <div class="media"><button class="fav" aria-label="Favourite"><svg><use href="#i-heart"/></svg></button><div class="imgph"><span>product shot</span></div></div>
+              <div class="info"><div class="title">Sony WH-1000XM5 Wireless Headphones</div><div class="price-row"><span class="price">$348</span></div></div>
+            </article>
+            <article class="product">
+              <div class="media"><span class="badge-disc">-25%</span><button class="fav" aria-label="Favourite"><svg><use href="#i-heart"/></svg></button><div class="imgph"><span>product shot</span></div></div>
+              <div class="info"><div class="title">Samsung Galaxy Watch 6 Classic</div><div class="price-row"><span class="price">$299</span><span class="was">$399</span></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Categories ===== -->
+      <section class="section" id="categories">
+        <div class="section-head">
+          <div class="section-kicker">Components</div>
+          <h2>Category Cards</h2>
+          <p>A horizontal row card — tinted icon tile, name, product count and a chevron affordance. Hover nudges right. Icon tiles can borrow any accent hue from the palette.</p>
+        </div>
+        <div class="stage">
+          <div class="cat-grid">
+            <a class="cat-card"><span class="cat-icon" style="background:color-mix(in srgb, var(--blue-jeans) 18%, transparent); color:var(--blue-jeans)"><svg><use href="#i-grid"/></svg></span><span class="meta"><span class="nm">Electronics</span><span class="ct">10k Products</span></span><span class="chev"><svg><use href="#i-chev-r"/></svg></span></a>
+            <a class="cat-card"><span class="cat-icon" style="background:color-mix(in srgb, var(--lavender) 18%, transparent); color:var(--lavender)"><svg><use href="#i-cart"/></svg></span><span class="meta"><span class="nm">Fashion</span><span class="ct">8.2k Products</span></span><span class="chev"><svg><use href="#i-chev-r"/></svg></span></a>
+            <a class="cat-card"><span class="cat-icon" style="background:color-mix(in srgb, var(--orange) 18%, transparent); color:var(--orange)"><svg><use href="#i-box"/></svg></span><span class="meta"><span class="nm">Home &amp; Living</span><span class="ct">5.4k Products</span></span><span class="chev"><svg><use href="#i-chev-r"/></svg></span></a>
+            <a class="cat-card"><span class="cat-icon" style="background:color-mix(in srgb, var(--sussie) 18%, transparent); color:var(--sussie)"><svg><use href="#i-heart"/></svg></span><span class="meta"><span class="nm">Beauty</span><span class="ct">3.1k Products</span></span><span class="chev"><svg><use href="#i-chev-r"/></svg></span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Cart & Orders ===== -->
+      <section class="section" id="cart">
+        <div class="section-head">
+          <div class="section-kicker">Components</div>
+          <h2>Cart &amp; Order Status</h2>
+          <p>The cart line item pairs a quantity stepper with a delete action. Order cards use tinted status badges — Confirmed, Preparing, Shipped, Delivered — with a four-step progress trail. Try the stepper and delete.</p>
+        </div>
+        <div class="subhead"><h3>Cart line item</h3><span class="hint">stepper · delete</span></div>
+        <div class="stage stage-col">
+          <div class="cart-card"><div class="thumb"><div class="imgph"><span></span></div></div><div class="cbody"><div class="ct">Smart LED Tv 32 Inch</div><div class="cp">$1,700</div></div><div class="ctrls"><button class="del" aria-label="Remove"><svg><use href="#i-trash"/></svg></button><div class="stepper"><button aria-label="Decrease"><svg><use href="#i-minus"/></svg></button><span class="qty">1</span><button aria-label="Increase"><svg><use href="#i-plus"/></svg></button></div></div></div>
+          <div class="cart-card"><div class="thumb"><div class="imgph"><span></span></div></div><div class="cbody"><div class="ct">Sony WH-1000XM5 Headphones</div><div class="cp">$348</div></div><div class="ctrls"><button class="del" aria-label="Remove"><svg><use href="#i-trash"/></svg></button><div class="stepper"><button aria-label="Decrease"><svg><use href="#i-minus"/></svg></button><span class="qty">2</span><button aria-label="Increase"><svg><use href="#i-plus"/></svg></button></div></div></div>
+        </div>
+        <div class="subhead"><h3>Order status</h3><span class="hint">confirmed → preparing → shipped → delivered</span></div>
+        <div class="stage">
+          <div class="order-list">
+            <div class="order-card">
+              <div class="order-top"><span class="status-badge confirmed">Confirmed</span><div class="steps"><span class="step done"><svg><use href="#i-check"/></svg></span><span class="step"><svg><use href="#i-box"/></svg></span><span class="step"><svg><use href="#i-cart"/></svg></span><span class="step"><svg><use href="#i-home"/></svg></span></div></div>
+              <div><div class="order-id">#GC092921</div><div class="order-price">EGP 1700</div></div>
+              <div class="order-foot"><span class="order-date">22 Jun 2023 · 04:30 PM</span><span class="chev"><svg><use href="#i-chev-r"/></svg></span></div>
+            </div>
+            <div class="order-card">
+              <div class="order-top"><span class="status-badge preparing">Preparing</span><div class="steps"><span class="step done"><svg><use href="#i-check"/></svg></span><span class="step done"><svg><use href="#i-box"/></svg></span><span class="step"><svg><use href="#i-cart"/></svg></span><span class="step"><svg><use href="#i-home"/></svg></span></div></div>
+              <div><div class="order-id">#GC092922</div><div class="order-price">EGP 1700</div></div>
+              <div class="order-foot"><span class="order-date">22 Jan 2021 · 04:30 PM</span><span class="chev"><svg><use href="#i-chev-r"/></svg></span></div>
+            </div>
+            <div class="order-card">
+              <div class="order-top"><span class="status-badge shipped">Shipped</span><div class="steps"><span class="step done"><svg><use href="#i-check"/></svg></span><span class="step done"><svg><use href="#i-box"/></svg></span><span class="step done"><svg><use href="#i-cart"/></svg></span><span class="step"><svg><use href="#i-home"/></svg></span></div></div>
+              <div><div class="order-id">#GC092923</div><div class="order-price">EGP 1700</div></div>
+              <div class="order-foot"><span class="order-date">22 Jan 2021 · 04:30 PM</span><span class="chev"><svg><use href="#i-chev-r"/></svg></span></div>
+            </div>
+            <div class="order-card">
+              <div class="order-top"><span class="status-badge delivered">Delivered</span><div class="steps"><span class="step done"><svg><use href="#i-check"/></svg></span><span class="step done"><svg><use href="#i-box"/></svg></span><span class="step done"><svg><use href="#i-cart"/></svg></span><span class="step done"><svg><use href="#i-home"/></svg></span></div></div>
+              <div><div class="order-id">#GC092924</div><div class="order-price">EGP 1700</div></div>
+              <div class="order-foot"><span class="order-date">22 Jan 2021 · 04:30 PM</span><span class="chev"><svg><use href="#i-chev-r"/></svg></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Navigation ===== -->
+      <section class="section" id="nav">
+        <div class="section-head">
+          <div class="section-kicker">Components</div>
+          <h2>Navigation</h2>
+          <p>Mobile’s bottom tab bar becomes a web header: wordmark, primary links with icons, inline search, and cart/profile actions with a count badge. Plus the icon set and a full footer.</p>
+        </div>
+        <div class="subhead"><h3>Header</h3><span class="hint">sticky · 70px</span></div>
+        <div class="stage">
+          <header class="web-header">
+            <span class="wordmark" style="font-size:22px"><span class="s1">SHop</span><span class="dot"></span></span>
+            <nav class="nav-links">
+              <a class="active"><svg><use href="#i-home"/></svg> Home</a>
+              <a><svg><use href="#i-grid"/></svg> Category</a>
+              <a><svg><use href="#i-box"/></svg> Orders</a>
+            </nav>
+            <span class="spacer"></span>
+            <div class="search h-search"><svg><use href="#i-search"/></svg><input placeholder="Search…" /></div>
+            <button class="icon-btn" aria-label="Cart"><svg><use href="#i-cart"/></svg><span class="count">3</span></button>
+            <span class="avatar"><svg><use href="#i-user"/></svg></span>
+          </header>
+        </div>
+        <div class="subhead"><h3>Icon set</h3><span class="hint">24px · 2px stroke · hover = primary</span></div>
+        <div class="stage">
+          <div class="icon-set">
+            <div class="icon-cell"><svg><use href="#i-home"/></svg><span class="nm">home</span></div>
+            <div class="icon-cell"><svg><use href="#i-grid"/></svg><span class="nm">category</span></div>
+            <div class="icon-cell"><svg><use href="#i-cart"/></svg><span class="nm">cart</span></div>
+            <div class="icon-cell"><svg><use href="#i-box"/></svg><span class="nm">orders</span></div>
+            <div class="icon-cell"><svg><use href="#i-user"/></svg><span class="nm">profile</span></div>
+            <div class="icon-cell"><svg><use href="#i-search"/></svg><span class="nm">search</span></div>
+            <div class="icon-cell"><svg><use href="#i-heart"/></svg><span class="nm">heart</span></div>
+            <div class="icon-cell"><svg><use href="#i-bell"/></svg><span class="nm">bell</span></div>
+            <div class="icon-cell"><svg><use href="#i-trash"/></svg><span class="nm">trash</span></div>
+            <div class="icon-cell"><svg><use href="#i-chev-r"/></svg><span class="nm">chevron</span></div>
+          </div>
+        </div>
+        <div class="subhead"><h3>Footer</h3><span class="hint">4-column</span></div>
+        <div class="stage">
+          <footer class="web-footer">
+            <div class="col brand-col">
+              <span class="wordmark" style="font-size:24px"><span class="s1">SHop</span><span class="dot"></span></span>
+              <p>Discover thousands of products, from fashion to tech. Shop smarter, effortlessly.</p>
+              <div class="socials"><a aria-label="Twitter"><svg><use href="#i-tw"/></svg></a><a aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a aria-label="GitHub"><svg><use href="#i-gh"/></svg></a></div>
+            </div>
+            <div class="col"><h5>Shop</h5><a>New arrivals</a><a>Best sellers</a><a>Categories</a><a>Deals</a></div>
+            <div class="col"><h5>Support</h5><a>Help center</a><a>Shipping</a><a>Returns</a><a>Contact us</a></div>
+            <div class="col"><h5>Company</h5><a>About</a><a>Careers</a><a>Privacy</a><a>Terms</a></div>
+      </section>
+
+      <!-- ===== Payment ===== -->
+      <section class="section" id="payment">
+        <div class="section-head">
+          <div class="section-kicker">More Components</div>
+          <h2>Payment</h2>
+          <p>The saved-card visual from the mobile sheet, rebuilt for the web, paired with selectable payment-method rows. The lime mark replaces the dot in the wordmark on the card face.</p>
+        </div>
+        <div class="stage">
+          <div class="pay-grid">
+            <div class="credit-card">
+              <div class="cc-top"><span class="chip"></span><span class="cc-brand">SHop<span class="cc-dot"></span></span></div>
+              <div class="cc-num">5698 5625 6786 9979</div>
+              <div class="cc-foot">
+                <div><div class="lbl">Card holder</div><div class="val">Tarek Mohamed</div></div>
+                <div><div class="lbl">Expires</div><div class="val">11 / 26</div></div>
+                <span class="mc"><i></i><i></i></span>
+              </div>
+            </div>
+            <div class="pay-methods">
+              <label class="pay-row sel"><input type="radio" name="pm" checked /><span class="radio"></span><span class="pm-icon"><svg><use href="#i-cc"/></svg></span><span class="pm-meta"><div class="t">Mastercard</div><div class="s">•••• 9979</div></span></label>
+              <label class="pay-row"><input type="radio" name="pm" /><span class="radio"></span><span class="pm-icon"><svg><use href="#i-cc"/></svg></span><span class="pm-meta"><div class="t">Visa</div><div class="s">•••• 4321</div></span></label>
+              <label class="pay-row"><input type="radio" name="pm" /><span class="radio"></span><span class="pm-icon"><svg><use href="#i-apple"/></svg></span><span class="pm-meta"><div class="t">Apple Pay</div><div class="s">Tap to pay</div></span></label>
+              <button class="btn btn-secondary btn-block" style="margin-top:4px"><svg><use href="#i-plus"/></svg> Add payment method</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Badges & Avatars ===== -->
+      <section class="section" id="badges">
+        <div class="section-head">
+          <div class="section-kicker">More Components</div>
+          <h2>Badges &amp; Avatars</h2>
+          <p>Tags, stock indicators and avatars built from the same palette. Soft variants tint an accent at low opacity; solid variants use the primary or alert hue at full strength.</p>
+        </div>
+        <div class="subhead"><h3>Tags</h3><span class="hint">solid · soft</span></div>
+        <div class="stage stage-row">
+          <span class="tag solid-primary">New</span>
+          <span class="tag solid-error">-25% Sale</span>
+          <span class="tag soft-orange"><span class="dot"></span>Hot deal</span>
+          <span class="tag soft-lav">Featured</span>
+          <span class="tag soft-blue">Free shipping</span>
+          <span class="tag">Default</span>
+        </div>
+        <div class="subhead"><h3>Stock status</h3><span class="hint">success · warning · error</span></div>
+        <div class="stage stage-row" style="gap:32px">
+          <span class="stock in"><span class="led"></span>In stock</span>
+          <span class="stock low"><span class="led"></span>Only 3 left</span>
+          <span class="stock out"><span class="led"></span>Out of stock</span>
+        </div>
+        <div class="subhead"><h3>Avatars</h3><span class="hint">32 / 44 / 60px · status · group</span></div>
+        <div class="stage stage-row" style="gap:36px">
+          <div class="avatar-row">
+            <span class="av s">TM</span>
+            <span class="av m">JD<span class="pres"></span></span>
+            <span class="av l lime">SA</span>
+            <span class="av m"><svg style="width:20px;height:20px"><use href="#i-user"/></svg></span>
+          </div>
+          <div class="av-group">
+            <span class="av m lime">A</span>
+            <span class="av m">B</span>
+            <span class="av m">C</span>
+            <span class="av m more">+5</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Feedback ===== -->
+      <section class="section" id="feedback">
+        <div class="section-head">
+          <div class="section-kicker">More Components</div>
+          <h2>Feedback</h2>
+          <p>Inline alerts, progress, loading skeletons and empty states — the states an e-commerce flow needs between actions. Toasts (used by copy-to-clipboard above) round out the set.</p>
+        </div>
+        <div class="subhead"><h3>Alerts</h3><span class="hint">success · warning · error · info</span></div>
+        <div class="stage stage-col">
+          <div class="alert success"><span class="a-ic"><svg><use href="#i-check"/></svg></span><div class="a-body"><div class="at">Order placed</div><div class="as">Your order #GC092921 is confirmed and being prepared.</div></div><button class="a-close" aria-label="Dismiss"><svg><use href="#i-x"/></svg></button></div>
+          <div class="alert warning"><span class="a-ic"><svg><use href="#i-alert"/></svg></span><div class="a-body"><div class="at">Low stock</div><div class="as">Only 3 units left — order soon to avoid missing out.</div></div><button class="a-close" aria-label="Dismiss"><svg><use href="#i-x"/></svg></button></div>
+          <div class="alert error"><span class="a-ic"><svg><use href="#i-xc"/></svg></span><div class="a-body"><div class="at">Payment failed</div><div class="as">We couldn’t process your card. Please try another method.</div></div><button class="a-close" aria-label="Dismiss"><svg><use href="#i-x"/></svg></button></div>
+          <div class="alert info"><span class="a-ic"><svg><use href="#i-info"/></svg></span><div class="a-body"><div class="at">Free shipping unlocked</div><div class="as">You’ve qualified for free delivery on this order.</div></div><button class="a-close" aria-label="Dismiss"><svg><use href="#i-x"/></svg></button></div>
+        </div>
+        <div class="subhead"><h3>Progress &amp; loading</h3><span class="hint">bar · skeleton</span></div>
+        <div class="stage stage-col" style="gap:28px">
+          <div>
+            <div class="progress-label"><span>Checkout progress</span><span>66%</span></div>
+            <div class="progress"><span style="width:66%"></span></div>
+          </div>
+          <div class="skel-card">
+            <div class="skel" style="height:120px;border-radius:var(--r-sm)"></div>
+            <div class="skel" style="height:12px;width:80%;margin-top:14px"></div>
+            <div class="skel" style="height:12px;width:50%;margin-top:8px"></div>
+          </div>
+        </div>
+        <div class="subhead"><h3>Empty state</h3><span class="hint">no results</span></div>
+        <div class="stage">
+          <div class="empty">
+            <div class="e-ic"><svg><use href="#i-cart"/></svg></div>
+            <h4>Your cart is empty</h4>
+            <p>Looks like you haven’t added anything yet. Browse the catalogue to get started.</p>
+            <button class="btn btn-primary">Start shopping</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Overlays ===== -->
+      <section class="section" id="overlays">
+        <div class="section-head">
+          <div class="section-kicker">More Components</div>
+          <h2>Overlays</h2>
+          <p>Layered UI for the web: a click-to-open select menu, a confirmation dialog, and hover tooltips. All close on outside-click or Escape and trap nothing you can’t dismiss.</p>
+        </div>
+        <div class="subhead"><h3>Select / dropdown</h3><span class="hint">click to open</span></div>
+        <div class="stage stage-row" style="gap:24px">
+          <div class="select-wrap">
+            <button class="select" aria-expanded="false" data-select><span data-val>Sort: Featured</span><svg><use href="#i-chev-d"/></svg></button>
+            <div class="menu">
+              <button class="sel" data-opt>Sort: Featured<span class="ck"><svg><use href="#i-check"/></svg></span></button>
+              <button data-opt>Price: Low to High<span class="ck"><svg><use href="#i-check"/></svg></span></button>
+              <button data-opt>Price: High to Low<span class="ck"><svg><use href="#i-check"/></svg></span></button>
+              <button data-opt>Newest<span class="ck"><svg><use href="#i-check"/></svg></span></button>
+            </div>
+          </div>
+          <div class="tip"><button class="btn btn-secondary btn-icon" aria-label="Info"><svg><use href="#i-info"/></svg></button><span class="tip-bubble">Prices include VAT</span></div>
+        </div>
+        <div class="subhead"><h3>Modal / dialog</h3><span class="hint">confirm action</span></div>
+        <div class="stage stage-row">
+          <button class="btn btn-danger" data-open-modal><svg><use href="#i-trash"/></svg> Remove item</button>
+          <span class="faint" style="font-family:var(--font-mono);font-size:12px">opens a centred dialog · Esc / backdrop to close</span>
+        </div>
+      </section>
+
+      <!-- ===== Patterns ===== -->
+      <section class="section" id="patterns">
+        <div class="section-head">
+          <div class="section-kicker">More Components</div>
+          <h2>Patterns</h2>
+          <p>Composite navigation and content patterns: breadcrumbs, pagination, an accordion for FAQs, and an interactive star rating.</p>
+        </div>
+        <div class="subhead"><h3>Breadcrumbs</h3><span class="hint">trail</span></div>
+        <div class="stage">
+          <nav class="breadcrumb"><a>Home</a><span class="sep"><svg><use href="#i-chev-r"/></svg></span><a>Electronics</a><span class="sep"><svg><use href="#i-chev-r"/></svg></span><a>TVs</a><span class="sep"><svg><use href="#i-chev-r"/></svg></span><span class="cur">LG Smart LED 32&quot;</span></nav>
+        </div>
+        <div class="subhead"><h3>Pagination</h3><span class="hint">page control</span></div>
+        <div class="stage">
+          <div class="pagination" data-pagination>
+            <button disabled aria-label="Previous"><svg><use href="#i-chev-l"/></svg></button>
+            <button class="active">1</button>
+            <button>2</button>
+            <button>3</button>
+            <span class="gap">…</span>
+            <button>12</button>
+            <button aria-label="Next"><svg><use href="#i-chev-r"/></svg></button>
+          </div>
+        </div>
+        <div class="subhead"><h3>Accordion</h3><span class="hint">FAQ · one open</span></div>
+        <div class="stage">
+          <div class="accordion" data-accordion>
+            <div class="acc-item open"><button class="acc-head">How long does delivery take?<span class="ico"><svg><use href="#i-chev-d"/></svg></span></button><div class="acc-body"><div>Standard delivery takes 2–4 business days. Express options are shown at checkout based on your address.</div></div></div>
+            <div class="acc-item"><button class="acc-head">What is the return policy?<span class="ico"><svg><use href="#i-chev-d"/></svg></span></button><div class="acc-body"><div>Returns are accepted within 30 days of delivery, provided items are unused and in their original packaging.</div></div></div>
+            <div class="acc-item"><button class="acc-head">Do you ship internationally?<span class="ico"><svg><use href="#i-chev-d"/></svg></span></button><div class="acc-body"><div>Yes — we ship to 40+ countries. Duties and taxes are calculated at checkout where applicable.</div></div></div>
+          </div>
+        </div>
+        <div class="subhead"><h3>Rating</h3><span class="hint">interactive · read-only</span></div>
+        <div class="stage stage-row" style="gap:40px">
+          <div class="rating" data-rating><span class="stars"><button data-i="1"><svg><use href="#i-star"/></svg></button><button data-i="2"><svg><use href="#i-star"/></svg></button><button data-i="3"><svg><use href="#i-star"/></svg></button><button data-i="4"><svg><use href="#i-star"/></svg></button><button data-i="5"><svg><use href="#i-star"/></svg></button></span><span class="rscore">Tap to rate</span></div>
+          <div class="rating sm"><span class="stars"><button class="on"><svg><use href="#i-star"/></svg></button><button class="on"><svg><use href="#i-star"/></svg></button><button class="on"><svg><use href="#i-star"/></svg></button><button class="on"><svg><use href="#i-star"/></svg></button><button><svg><use href="#i-star"/></svg></button></span><span class="rscore">4.0 · 2,148 reviews</span></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="m-ic"><svg><use href="#i-trash"/></svg></div>
+    <h3 id="modal-title">Remove this item?</h3>
+    <p>“Smart LED TV 32 Inch” will be removed from your cart. You can add it back any time.</p>
+    <div class="m-actions"><button class="btn btn-secondary" data-close-modal>Cancel</button><button class="btn btn-danger" data-close-modal>Remove</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
